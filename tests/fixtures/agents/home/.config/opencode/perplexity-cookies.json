@@ -1,0 +1,5 @@
+{
+  "__Secure-pplx.session.0b6b7c1e-2f7e-4d3c-9a3e-1f2d3c4b5a69": "{{jwt:2}}",
+  "__Host-pplx-last-active-account": "0b6b7c1e-2f7e-4d3c-9a3e-1f2d3c4b5a69",
+  "next-auth.csrf-token": "{{generic:9}}"
+}

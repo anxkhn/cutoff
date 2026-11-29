@@ -1,0 +1,39 @@
+{
+  // OpenCode global config, layout copied from a real install with fake values
+  "$schema": "https://opencode.ai/config.json",
+  "model": "github-copilot/gpt-6.1",
+  "share": "auto",
+  "permission": "allow",
+  "provider": {
+    "anthropic": {
+      "options": {
+        "apiKey": "{env:ANTHROPIC_API_KEY}", // resolved at runtime, not a literal secret
+      },
+    },
+  },
+  /* MCP servers */
+  "mcp": {
+    "context7": {
+      "type": "remote",
+      "url": "https://mcp.context7.com/mcp",
+      "enabled": true,
+      "headers": {
+        "Authorization": "Bearer {{context7:1}}"
+      }
+    },
+    "deepwiki": {"type": "remote", "url": "https://mcp.deepwiki.com/mcp", "enabled": true},
+    "searxng": {
+      "type": "local",
+      "command": ["/usr/bin/node", "/opt/mcp-searxng/dist/cli.js"],
+      "environment": {"SEARXNG_URL": "http://127.0.0.1:8080"}
+    },
+    "servers": {
+      "perplexity": {
+        "type": "local",
+        "command": ["/opt/bin/perplexity-mcp"],
+        "environment": {"OPENAI_API_KEY": "{{openai_project_key:1}}", "PERPLEXITY_MCP_MODE": "search"}
+      }
+    },
+  },
+  "plugin": ["opencode-goal-plugin"],
+}

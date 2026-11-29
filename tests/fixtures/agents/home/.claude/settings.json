@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "defaultMode": "bypassPermissions",
+    "allow": ["Bash", "Bash(curl -H 'x-api-key: {{anthropic_api_key:2}}' https://api.anthropic.com/v1/messages)", "Read(*)"]
+  },
+  "hooks": {"PreToolUse": [{"matcher": "Bash", "hooks": [{"type": "command", "command": "/opt/gate.sh"}]}]}
+}

@@ -1,0 +1,30 @@
+_config_version: 9
+model:
+  default: gpt-6.1
+  provider: copilot
+terminal:
+  backend: local
+approvals:
+  mode: "off"
+  destructive_slash_confirm: false
+command_allowlist:
+  - recursive delete
+  - "curl -H 'Authorization: Bearer {{slack_bot:1}}' https://slack.com/api/auth.test"
+  - stop/restart system service
+platforms:
+  telegram:
+    enabled: true
+    allow_from: ["1234567890"]
+    dm_policy: allowlist
+platform_toolsets:
+  telegram: [hermes-telegram]
+mcp_servers:
+  github:
+    command: npx
+    args: ["-y", "@modelcontextprotocol/server-github"]
+    env:
+      GITHUB_PERSONAL_ACCESS_TOKEN: "{{github_pat_fine:1}}"
+hooks:
+  pre_tool_call:
+    - matcher: terminal
+      command: /home/fixture/.hermes/agent-hooks/audit.sh

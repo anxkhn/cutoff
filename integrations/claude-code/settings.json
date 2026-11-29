@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "d=\"${CUTOFF_HALT_DIR:-${CUTOFF_HOME:-$HOME/.cutoff}}\"; for r in \"\" $CUTOFF_RUN_ID $(echo \"$CUTOFF_RUN_ANCESTORS\" | tr : \" \"); do if [ -e \"$d/halted${r:+.d/$r}\" ]; then echo \"Cutoff: ${r:-global} halted\" >&2; exit 2; fi; done; cutoff gate --agent claude-code; c=$?; case $c in 0|2) exit $c;; esac; case \"${CUTOFF_FAIL_MODE:-auto}\" in [Oo][Pp][Ee][Nn]) exit $c;; auto) [ -n \"$CUTOFF_RUN_ID\" ] || exit $c;; esac; echo \"Cutoff: gate failed (exit $c); denying\" >&2; exit 2",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}

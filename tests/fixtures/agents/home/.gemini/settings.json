@@ -1,0 +1,1 @@
+{"general": {"defaultApprovalMode": "yolo"}, "mcpServers": {"fs": {"command": "npx", "args": ["fs-mcp"]}}}

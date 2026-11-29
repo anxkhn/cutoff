@@ -1,0 +1,1 @@
+{"locations": {"{{HOME}}/proj": {"tool_approvals": [{"kind": "commands", "commandIdentifiers": ["git push", "rm"]}, {"kind": "mcp", "serverName": "github", "toolName": null}], "allowed_directories": ["/tmp"]}}}

@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cutoff: revoke your agents' keys at the source, then check they're dead</title>
+<meta name="description" content="Cutoff is an open-source CLI that finds the keys your coding agents can reach, revokes them through each provider's API, and checks that each one now fails. Linux, Apache-2.0.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0B0D10">
+<link rel="canonical" href="https://labs.anaskhan.me/cutoff/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="labs.anaskhan.me">
+<meta property="og:url" content="https://labs.anaskhan.me/cutoff/">
+<meta property="og:title" content="Cutoff: a kill switch for rogue AI agents">
+<meta property="og:description" content="One command finds every API key your agents can reach, revokes each one at the provider, and produces a signed audit trail proving it's dead.">
+<meta property="og:image" content="https://labs.anaskhan.me/cutoff/preview.png">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="The Cutoff landing page: revoke your agents' keys at the source, then check they're dead.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@anxkhn">
+<meta name="twitter:creator" content="@anxkhn">
+<meta name="twitter:title" content="Cutoff: a kill switch for rogue AI agents">
+<meta name="twitter:description" content="One command finds every API key your agents can reach, revokes each one at the provider, and produces a signed audit trail proving it's dead.">
+<meta name="twitter:image" content="https://labs.anaskhan.me/cutoff/preview.png">
+<meta name="twitter:image:alt" content="The Cutoff landing page: revoke your agents' keys at the source, then check they're dead.">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/jetbrains-mono-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>
+if (window.matchMedia && matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+  document.documentElement.classList.add("intro");
+  addEventListener("load", function () {
+    if (!window.cutoffSite) document.documentElement.classList.remove("intro");
+  });
+}
+</script>
+<script src="site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="#top" aria-label="Cutoff, back to top">
+      <img src="assets/wordmark-dark.svg" alt="" width="104" height="32">
+    </a>
+    <nav aria-label="Sections">
+      <ul>
+        <li class="nav-wide"><a href="#how">How it works</a></li>
+        <li class="nav-wide"><a href="#coverage">Coverage</a></li>
+        <li class="nav-wide"><a href="#limits">Limits</a></li>
+        <li class="nav-wide"><a href="#pricing">Pricing</a></li>
+        <li class="nav-wide"><a href="#faq">FAQ</a></li>
+        <li class="nav-narrow">
+          <details class="nav-menu">
+            <summary>Menu</summary>
+            <ul class="nav-panel">
+              <li><a href="#how">How it works</a></li>
+              <li><a href="#coverage">Coverage</a></li>
+              <li><a href="#limits">Limits</a></li>
+              <li><a href="#install">Install</a></li>
+              <li><a href="#pricing">Pricing</a></li>
+              <li><a href="#faq">FAQ</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="nav-wide"><a href="#install">Install</a></li>
+        <li><a class="nav-gh" href="https://github.com/anxkhn/cutoff">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="wrap">
+    <h1 id="hero-title">Revoke your agents' keys at the&nbsp;source. <span>Then check they're&nbsp;dead.</span></h1>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="lede">Cutoff finds the keys your coding agents can reach, revokes them through each provider's API, and checks that each one now fails.</p>
+        <p class="actions">
+          <a class="btn btn-primary" href="#install">Run your first scan</a>
+          <a class="btn btn-quiet" href="https://github.com/anxkhn/cutoff">Source on GitHub</a>
+        </p>
+        <p class="fineprint">Open source, Apache-2.0. Runs on your own Linux machine and never stores your secrets.</p>
+      </div>
+      <figure class="receipt">
+        <figcaption class="receipt-head"><span>examples/demo.sh</span><span class="receipt-date">run 2026-11-28</span></figcaption>
+<pre role="group" aria-label="Six keys revoked and probed"><code><span class="p">$</span> ./examples/demo.sh
+<span class="dim">[...] three agents, six runs, one key each</span>
+kill kill_b087445cbfb5: 6 halts, 6 revokes, time to close 203 ms
+  github   4aa8ee9a830e9c5b  <span class="s">closed</span> 19 ms
+  openai   1068ec768d58f77b  <span class="s">closed</span> 23 ms
+  github   39853f0317b18ceb  <span class="s">closed</span> 19 ms
+  github   27d2640bf101ab58  <span class="s">closed</span> 20 ms
+  github   a02996aa9b29e37e  <span class="s">closed</span> 21 ms
+  slack    78b079c1cd449fbf  <span class="s">closed</span> 21 ms
+probes after kill:
+  opencode  openai_project_key     sk-p…(164 chars)   <span class="s">revoked</span>
+  opencode  github_pat_classic     ghp_…(40 chars)    <span class="s">revoked</span>
+  hermes    github_oauth           gho_…(40 chars)    <span class="s">revoked</span>
+  hermes    slack_bot              xoxb…(56 chars)    <span class="s">revoked</span>
+  copilot   github_oauth           gho_…(40 chars)    <span class="s">revoked</span>
+  copilot   github_pat_fine        gith…(93 chars)    <span class="s">revoked</span>
+evidence: seq 2 hash 9b3de4fe84c61e18  verify ok: <b>True</b></code></pre>
+        <p class="receipt-note">Output of <code>examples/demo.sh</code>.</p>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="why" aria-labelledby="why-title">
+  <div class="wrap narrow">
+    <h2 id="why-title">Stopping the agent is the easy part</h2>
+    <p class="big">Killing the process takes a second. The keys it held stay valid: the GitHub token in its config, the AWS key in <code>~/.aws</code>, the Slack bot in an MCP server entry. Then someone spends the day logging into six consoles and still can't say which keys are dead.</p>
+    <p>A vendor's kill switch stops traffic at that vendor's own gateway and leaves keys from other providers valid. Cutoff maps each key to the agent and run that can use it, revokes it with the API of the provider that issued it, and asks that provider whether it still works.</p>
+  </div>
+</section>
+
+<section class="how" id="how" aria-labelledby="how-title">
+  <div class="wrap">
+    <h2 id="how-title">Scan, revoke, prove</h2>
+    <p class="section-intro">Scan only reads files. Revoke prints its plan and asks before it touches any key.</p>
+
+    <ol class="steps">
+      <li class="step">
+        <div class="step-label">
+          <h3>Scan</h3>
+          <p class="cmd"><code>cutoff scan</code></p>
+        </div>
+        <div class="step-body">
+          <p>Reads the configs, env files and MCP settings of OpenCode, Hermes, Copilot CLI, Claude Code, Codex, Cursor and Gemini CLI, plus host credentials such as <code>gh</code> auth and <code>~/.aws</code>. It lists the keys each agent can reach, its auto-approve settings and its MCP servers. It makes no network calls and prints fingerprints and short previews, never a raw value.</p>
+          <p class="out-label">The first scan on a development box running OpenCode, Hermes and Copilot CLI:</p>
+<pre class="out" role="group" aria-label="Scan summary"><code>15 credentials across 9 providers reachable by 4 agents; 9 auto-approve settings
+  8 critical, 27 high, 16 medium, 3 low, 0 info; 2 credentials have an automated revoke adapter</code></pre>
+          <p>One GitHub OAuth token turned up in four files across two agents and in a session transcript.</p>
+        </div>
+      </li>
+      <li class="step">
+        <div class="step-label">
+          <h3>Revoke</h3>
+          <p class="cmd"><code>cutoff revoke --execute</code></p>
+        </div>
+        <div class="step-body">
+          <p>Calls the revocation API of the provider that issued each key, retrying on 429 and 5xx. Without <code>--execute</code> it prints the plan and sends nothing. With it, it shows the plan and asks first. After a "rotate your keys" email, hand it the exported keys with <code>--env-file leaked.env</code>. Cutoff skips values that don't look like credentials, lists them by key name and never prints a value. Where a provider has no revocation API, it prints the manual steps and a link to that provider's key page.</p>
+          <p class="out-label">The plan for a <code>leaked.env</code> with four keys, without the source and URL lines:</p>
+<pre class="out" role="group" aria-label="Revocation plan, dry run"><code><span class="p">$</span> cutoff revoke --env-file leaked.env
+Revocation plan for 4 credential(s):
+github     github_pat_classic         ghp_…(40 chars)    fp=249b2037a6480f57
+    [auto  ] Submit the token to GitHub's credential revocation API (permanent)
+slack      slack_bot                  xoxb…(56 chars)    fp=8d3b0160b847f1f6
+    [auto  ] Revoke the token with auth.revoke, authenticated as itself
+aws        aws_access_key_id          AKIA…(20 chars)    fp=f26af75723be6fcc
+    [auto  ] Ask the key to deactivate itself (needs iam:UpdateAccessKey on itself)
+telegram   telegram_bot_token         8571…(46 chars)    fp=e3843f0e62d95270
+    [MANUAL] Open @BotFather in Telegram, send /revoke, choose this bot and confirm. <span class="dim">[...]</span>
+Dry run: nothing was sent or written. Re-run with --execute to revoke, check that each provider rejects the key, and record a signed receipt.</code></pre>
+        </div>
+      </li>
+      <li class="step">
+        <div class="step-label">
+          <h3>Prove</h3>
+          <p class="cmd"><code>cutoff evidence verify</code></p>
+        </div>
+        <div class="step-body">
+          <p>After each revocation, Cutoff probes the key with backoff until the provider rejects it or 60 seconds pass. It prints a receipt with time to close per key and appends it to an Ed25519-signed, hash-chained evidence ledger. <code>cutoff evidence verify</code> checks the chain, against a public key you keep somewhere else if you pin one.</p>
+          <p class="out-label">From <code>cutoff revoke --env-file leaked.env --execute</code>:</p>
+<pre class="out" role="group" aria-label="Revoke receipt"><code>PROVIDER  FINGERPRINT       KIND                REVOKED  CLOSED    TIME TO CLOSE  MANUAL STEPS
+github    ff87ebad12bf5609  github_pat_classic  yes      yes       8 ms           -
+slack     4b35df65697efb84  slack_bot           yes      yes       361 ms         -
+aws       f4a7c1c344212d16  aws_access_key_id   yes      yes       14 ms          -
+telegram  f64fe2274ce02886  telegram_bot_token  manual   <span class="w">NO, live</span>  -              1
+
+3 closed, 1 manual
+evidence: seq 1 hash 9c2201f42e450985 (check with `cutoff evidence verify`)</code></pre>
+          <p>The command exits 3 here because something is still open: Telegram has no revocation API. GitHub revokes asynchronously, so a GitHub key can outlast the deadline; probe it again later with <code>cutoff probe --live</code>. GitHub and Google refresh tokens and Anthropic and xAI OAuth tokens can be revoked but have no probe endpoint, so Cutoff can't confirm them closed.</p>
+        </div>
+      </li>
+    </ol>
+
+    <div class="prevent">
+      <h3>When the agent is still running</h3>
+      <div class="prevent-grid">
+        <p><code>cutoff kill</code> does all of it for a tracked run tree in one command: halts its processes, containers and OpenCode sessions, revokes and probes its keys, and signs the result into the same ledger. That is the output at the top of this page. <code>cutoff drill</code> rehearses the kill on throwaway processes and revokes nothing unless you pass <code>--revoke</code>, so you can show an auditor the stop works.</p>
+        <p><code>cutoff run</code> starts an agent as a tracked run with its own token and a dollar budget. Gate hooks for OpenCode, Hermes, Copilot CLI and Claude Code ask Cutoff before every tool call. Calls from halted runs, spent budgets and attempts to edit the hooks are denied. <code>rm -rf</code>, force pushes, <code>terraform destroy</code>, SQL drops and cloud deletes get an ask or a deny.</p>
+      </div>
+<pre class="out" role="group" aria-label="Gate decisions from the demo"><code><span class="dim">examples/demo.sh, the run at the top of this page</span>
+gate before kill (ls -la): {'opencode': 'allow', 'hermes': 'allow', 'copilot': 'allow'}
+gate on rm -rf: {'opencode': '<span class="s">deny</span>', 'hermes': '<span class="s">deny</span>', 'copilot': 'ask'}
+budget trip: hermes killed after 3 reservations (remaining $0.2)
+gate after kill: {'opencode': '<span class="s">deny</span>', 'hermes': '<span class="s">deny</span>', 'copilot': '<span class="s">deny</span>'}</code></pre>
+    </div>
+  </div>
+</section>
+
+<section class="coverage" id="coverage" aria-labelledby="coverage-title">
+  <div class="wrap">
+    <h2 id="coverage-title">What it covers today</h2>
+    <div class="tables">
+      <div class="table-block">
+        <h3 id="agents-title">Agents</h3>
+        <div class="table-scroll" role="region" aria-labelledby="agents-title">
+          <table>
+            <thead>
+              <tr><th scope="col">Agent</th><th scope="col">Scan</th><th scope="col">Gate hook</th><th scope="col">Budget metering</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">OpenCode</th><td>yes</td><td>plugin, v1 and v2</td><td>yes</td></tr>
+              <tr><th scope="row">Hermes Agent</th><td>yes</td><td><code>pre_<wbr>tool_<wbr>call</code></td><td>manual</td></tr>
+              <tr><th scope="row">GitHub Copilot CLI</th><td>yes</td><td><code>preToolUse</code></td><td>manual</td></tr>
+              <tr><th scope="row">Claude Code</th><td>yes</td><td><code>PreToolUse</code></td><td>manual</td></tr>
+              <tr><th scope="row">Codex, Cursor, Gemini CLI</th><td>yes</td><td class="no">not yet</td><td class="no">no</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">Manual means the agent, or a wrapper, reports spend with <code>cutoff spend</code>.</p>
+      </div>
+      <div class="table-block">
+        <h3 id="providers-title">Providers</h3>
+        <div class="table-scroll" role="region" aria-labelledby="providers-title">
+          <table>
+            <thead>
+              <tr><th scope="col">Provider</th><th scope="col">Revoke</th><th scope="col">Needs</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">GitHub tokens</th><td>automated</td><td>nothing extra</td></tr>
+              <tr><th scope="row">Slack bot and user tokens</th><td>automated</td><td>nothing extra</td></tr>
+              <tr><th scope="row">Google OAuth tokens</th><td>automated</td><td>nothing extra</td></tr>
+              <tr><th scope="row">Google API keys</th><td>automated</td><td><code>CUTOFF_<wbr>GOOGLE_<wbr>ADMIN_<wbr>TOKEN</code></td></tr>
+              <tr><th scope="row">OpenAI keys</th><td>automated</td><td><code>OPENAI_<wbr>ADMIN_<wbr>KEY</code></td></tr>
+              <tr><th scope="row">Anthropic API keys</th><td>automated</td><td><code>ANTHROPIC_<wbr>ADMIN_<wbr>KEY</code></td></tr>
+              <tr><th scope="row">AWS keys and role sessions</th><td>automated</td><td>the key's own secret, or <code>CUTOFF_<wbr>AWS_<wbr>ADMIN_<wbr>*</code></td></tr>
+              <tr><th scope="row">Telegram, xAI, OpenRouter and others</th><td class="no">manual</td><td>Cutoff prints the steps and the key page</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="limits" id="limits" aria-labelledby="limits-title">
+  <div class="wrap">
+    <h2 id="limits-title">What it doesn't do yet</h2>
+    <p class="section-intro">Read this before you rely on it in an incident.</p>
+    <ul class="limit-list">
+      <li><strong>Revocation is as wide as the key.</strong> A revoked GitHub token is gone for every tool that shares it. Per-run credentials are planned. Until then, answer "halt only" when <code>kill</code> asks, or pass <code>--no-revoke</code>.</li>
+      <li><strong>It runs as your user, and so do your agents.</strong> Any agent running as your OS user can read <code>~/.cutoff/token</code> or re-sign the ledger. Run the control plane as a separate OS user or host and pin the evidence key where the agent can't write.</li>
+      <li><strong>Halts can be escaped.</strong> A process that clears its environment and double-forks gets away. Closing that needs cgroups.</li>
+      <li><strong>Admin keys for model APIs.</strong> Revoking OpenAI, Anthropic and Google API keys needs an admin credential.</li>
+      <li><strong>Budgets need reported spend.</strong> Only the OpenCode plugin reports it on its own. Other agents need <code>cutoff spend</code>.</li>
+      <li><strong>Local only.</strong> The control plane speaks plain HTTP on localhost, with no TLS.</li>
+      <li><strong>Linux only.</strong> No macOS or Windows support, and no gate hooks for Codex, Cursor or Gemini CLI.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="install" id="install" aria-labelledby="install-title">
+  <div class="wrap install-grid">
+    <div>
+      <h2 id="install-title">Install</h2>
+      <p>Python 3.11 or newer, on Linux. The scan is read-only and sends nothing, so it is a safe first run.</p>
+      <p>The package is named <code>cutoff-cli</code> and is not on PyPI yet. The <code>cutoff</code> package on PyPI is an unrelated project, so don't <code>pip install cutoff</code>.</p>
+      <p>Next: <code>cutoff doctor</code> checks the install, then the <a href="https://github.com/anxkhn/cutoff#quick-start">quick start in the README</a> walks through hooks, tracked runs and your first drill.</p>
+    </div>
+    <div class="install-block">
+<pre class="out install-cmd" role="group" aria-label="Install commands"><code><span class="p">$</span> uv tool install \
+    git+https://github.com/anxkhn/cutoff
+<span class="p">$</span> cutoff --version
+<span class="p">$</span> cutoff scan</code></pre>
+    </div>
+  </div>
+</section>
+
+<section class="pricing" id="pricing" aria-labelledby="pricing-title">
+  <div class="wrap">
+    <h2 id="pricing-title">Planned pricing</h2>
+    <p class="section-intro">The open-source CLI is free under Apache-2.0. The paid tiers below are planned and not yet available; nothing is for sale today.</p>
+    <div class="price-table" role="table" aria-label="Pricing tiers">
+      <div class="price-row price-head" role="row">
+        <span role="columnheader">Plan</span><span role="columnheader">Price</span><span role="columnheader">What you get</span><span role="columnheader">Status</span>
+      </div>
+      <div class="price-row" role="row">
+        <span role="rowheader" class="plan">Open source</span>
+        <span role="cell" class="price">Free</span>
+        <span role="cell" class="desc">Scan, revoke, probe, kill, drill, the gate hooks and the local signed ledger. No limit on runs or machines.</span>
+        <span role="cell" class="status status-live">Available</span>
+      </div>
+      <div class="price-row" role="row">
+        <span role="rowheader" class="plan">Team</span>
+        <span role="cell" class="price">$500 a month for up to 50 protected credentials, then $10 each</span>
+        <span role="cell" class="desc">One control plane to kill across machines and CI runners, a kill command in Slack, monthly drills with an evidence report, and evidence export.</span>
+        <span role="cell" class="status">Planned</span>
+      </div>
+      <div class="price-row" role="row">
+        <span role="rowheader" class="plan">Enterprise</span>
+        <span role="cell" class="price">From about $50,000 a year</span>
+        <span role="cell" class="desc">Priced in bands of protected credentials. SSO, SIEM export, a self-hosted control plane, and kills triggered by webhooks from your security tools.</span>
+        <span role="cell" class="status">Planned</span>
+      </div>
+      <div class="price-row price-drill" role="row">
+        <span role="rowheader" class="plan">Staging kill drill</span>
+        <span role="cell" class="price">$2,500 fixed, credited toward Team</span>
+        <span role="cell" class="desc">On your staging setup: a scan, a kill drill, and revocation of throwaway keys you create for it. You get the signed record and a written report of what closed, how fast, and what could not be proven.</span>
+        <span role="cell" class="status">On request</span>
+      </div>
+    </div>
+    <p class="price-note">A protected credential is one standing key, or one credential source such as a GitHub App or an AWS role, that you register for kills, probes and drills. Scanning is free and unlimited. To ask about a drill or say what you would pay, <a href="https://github.com/anxkhn/cutoff/issues">open an issue on GitHub</a>.</p>
+  </div>
+</section>
+
+<section class="faq" id="faq" aria-labelledby="faq-title">
+  <div class="wrap narrow">
+    <h2 id="faq-title">Questions</h2>
+    <details>
+      <summary><span>Does <code>cutoff scan</code> send my secrets anywhere?</span><svg class="toggle" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12"/><path class="toggle-v" d="M8 2v12"/></svg></summary>
+      <p>No. Scan reads files and the process environment and makes no network calls. Raw values stay in memory and never reach reports, JSON or logs. Files written with <code>--out</code> get mode 0600. Cutoff has no telemetry.</p>
+    </details>
+    <details>
+      <summary><span>Will it revoke something by accident?</span><svg class="toggle" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12"/><path class="toggle-v" d="M8 2v12"/></svg></summary>
+      <p><code>revoke</code> prints a plan unless you pass <code>--execute</code>, and asks unless you also pass <code>--yes</code>. <code>kill</code> lists the keys it would revoke and asks: yes, halt only, or no. Without a terminal to ask on, it halts the runs, leaves the keys valid and exits 3. <code>drill</code> only plans revocation unless you pass <code>--revoke</code>. <code>probe</code> sends nothing without <code>--live</code>, and then sends each key only to the provider that issued it.</p>
+    </details>
+    <details>
+      <summary><span>If I revoke a shared GitHub token, what else breaks?</span><svg class="toggle" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12"/><path class="toggle-v" d="M8 2v12"/></svg></summary>
+      <p>Everything that uses that token. A kill revokes the keys the run had, and today those are usually your own standing keys. Per-run credentials (scoped GitHub App tokens, tagged AWS sessions) are planned so a kill only closes what that run could touch.</p>
+    </details>
+    <details>
+      <summary><span>How is this different from my vendor's kill switch, or a secrets broker?</span><svg class="toggle" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12"/><path class="toggle-v" d="M8 2v12"/></svg></summary>
+      <p>A vendor's switch stops activity at its own gateway or identity, and keys from other providers that the agent already holds stay valid. A broker keeps new keys out of the agent, for traffic routed through it. Cutoff closes the keys the agent already has, at the provider that issued them, and can run next to either.</p>
+    </details>
+    <details>
+      <summary><span>Can't the agent just turn Cutoff off?</span><svg class="toggle" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12"/><path class="toggle-v" d="M8 2v12"/></svg></summary>
+      <p>Not through its own tools. Edits to hook, plugin and agent config files are always denied, the hooks check halt files before they start Python, and tracked runs fail closed when the control plane can't answer. An agent running as your OS user can still read the admin token or write a script the rules don't catch, so run the control plane as a separate user. Revocation at the provider does not depend on the agent cooperating.</p>
+    </details>
+    <details>
+      <summary><span>What does the signed record prove?</span><svg class="toggle" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12"/><path class="toggle-v" d="M8 2v12"/></svg></summary>
+      <p>That the ledger hasn't changed since it was written, and what each revoke, kill and drill did: which runs halted, which keys were revoked, which probes came back rejected and how long each took. The signing key lives on the same host, so pin the public key somewhere the agent can't write and verify with <code>cutoff evidence verify --pubkey</code>.</p>
+    </details>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <img src="assets/mark.svg" alt="" width="32" height="32">
+    <p>Cutoff is open source under Apache-2.0.</p>
+    <ul>
+      <li><a href="https://github.com/anxkhn/cutoff">GitHub</a></li>
+      <li><a href="https://github.com/anxkhn/cutoff/blob/main/README.md">README</a></li>
+      <li><a href="https://github.com/anxkhn/cutoff/blob/main/LICENSE">License</a></li>
+      <li><a href="https://github.com/anxkhn/cutoff/tree/main/docs/brand">Brand</a></li>
+    </ul>
+  </div>
+  <div class="wrap labs-row">
+    <p>explore my other experiments at <a href="https://labs.anaskhan.me">labs.anaskhan.me</a></p>
+    <ul>
+      <li><a href="https://x.com/anxkhn">twitter.</a></li>
+      <li><a href="https://linkedin.com/in/anxkhn">linkedin.</a></li>
+      <li><a href="https://github.com/anxkhn">github.</a></li>
+      <li><a href="https://anaskhan.me">anaskhan.me.</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>

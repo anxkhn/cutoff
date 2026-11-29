@@ -1,0 +1,37 @@
+[project]
+name = "cutoff-cli"
+version = "0.1.0"
+description = "Kill switch and blast-radius broker for AI agent fleets: map what agents can reach, stop them, revoke their credentials at the source, and prove access is closed."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+dependencies = [
+    "cryptography>=43",
+    "pyyaml>=6",
+]
+
+[project.scripts]
+cutoff = "cutoff.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "ruff>=0.8",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.8,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "cutoff"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

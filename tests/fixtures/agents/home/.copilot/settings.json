@@ -1,0 +1,5 @@
+{
+  // user settings
+  "defaultPermissionMode": "allow-all",
+  "hooks": {"preToolUse": [{"type": "command", "bash": "/opt/audit.sh"}]}
+}
