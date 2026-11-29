@@ -1,0 +1,13 @@
+# Cutoff
+
+> A kill switch for rogue AI agents. One command finds every API key your coding agents can reach, revokes each one at the provider that issued it, proves they are dead, and writes a signed audit trail.
+
+## Links
+- Live page: https://labs.anaskhan.me/cutoff/
+- GitHub: https://github.com/anxkhn/cutoff
+- Author: Anas Khan (https://anaskhan.me | https://labs.anaskhan.me)
+
+## What it does
+- Scans coding agent configs, MCP servers, environment files, and key stores (OpenCode, Claude Code, Copilot CLI, Hermes, and more) for reachable credentials.
+- Revokes discovered keys directly at the issuing provider APIs and verifies that each key now fails authentication.
+- Halts active agent processes and produces a signed evidence trail for incident response.
